@@ -7,7 +7,7 @@ status=0
 
 for skill in skills/*/; do
   name=$(basename "$skill")
-  file="$skill/SKILL.md"
+  file="${skill}SKILL.md"
 
   if [ ! -f "$file" ]; then
     echo "::error file=$file::skill $name has no SKILL.md"

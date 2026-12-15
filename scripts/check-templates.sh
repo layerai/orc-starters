@@ -11,12 +11,21 @@ for template in templates/*/; do
   cp -R "$template". "$work"
 
   echo "== $name"
-  if orc validate "$work" && orc build -y "$work" > /dev/null && grep -q "No changes" <<< "$(orc plan "$work")"; then
-    echo "ok"
-  else
-    echo "::error::template $name does not validate and build cleanly"
+  if ! orc validate "$work" || ! orc build -y "$work" > /dev/null; then
+    echo "::error::template $name does not validate and build"
     status=1
+  elif ! plan=$(orc plan "$work"); then
+    echo "::error::orc plan failed on template $name"
+    status=1
+  elif ! grep -q "No changes" <<< "$plan"; then
+    echo "::error::template $name still has changes after a build"
+    echo "$plan"
+    status=1
+  else
+    echo "ok"
   fi
+
+  rm -rf "$work"
 done
 
 exit "$status"
