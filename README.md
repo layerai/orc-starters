@@ -3,7 +3,7 @@
 Project templates and agent skills for [ORC](https://github.com/layerai/orc), the Open Runtime
 for Creatives.
 
-> Status: early and private, tracking the `orc` engine as it changes.
+> Status: early, tracking the `orc` engine as it changes.
 
 ## Templates
 

@@ -14,11 +14,9 @@ project, plans what changed since the last build, builds only that, and records 
 1. Check for Go: `go version`. ORC needs Go 1.27 or newer. If it is missing, tell the user and
    suggest their usual installer (`mise use go@1.27`, `brew install go`); do not install a
    toolchain without asking.
-2. The repositories are private for now, so Go needs to know:
-   `export GOPRIVATE=github.com/layerai/*`. Git must be able to read `github.com/layerai/orc`
-   (`gh auth status` shows whether the user is signed in).
-3. Install: `go install github.com/layerai/orc/cmd/orc@latest`.
-4. Check: `orc --version`.
+2. Install: `go install github.com/layerai/orc/cmd/orc@latest`, or download a binary from
+   https://github.com/layerai/orc/releases once one is published.
+3. Check: `orc --version`.
 
 ## Start a project
 
