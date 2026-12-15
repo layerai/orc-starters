@@ -1,0 +1,5 @@
+[tools]
+go = "1.27.4"
+actionlint = "1.7.12"
+uv = "0.13.10"
+shellcheck = "0.12.0"
