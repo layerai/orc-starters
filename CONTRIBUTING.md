@@ -1,0 +1,26 @@
+# Contributing to ORC starters
+
+This repository follows the [ORC contributing guide](https://github.com/layerai/orc/blob/main/CONTRIBUTING.md):
+the same Code of Conduct, pull request process and [DCO](https://developercertificate.org/) sign-off
+(`git commit -s`). What is specific here:
+
+## Templates
+
+- A template is a complete project under `templates/<name>/` that passes `orc validate` and
+  `orc build` with the current engine.
+- Route every recipe to the built-in `placeholder` provider, so the template builds with no
+  account. Show how to switch to a real provider in a comment in `project.yaml`.
+- Keep reference files tiny stand-ins; never commit real brand assets you do not own.
+- Add the template to the table in the README.
+
+## Skills
+
+- A skill is a directory under `skills/<name>/` with a `SKILL.md` whose front matter has `name`
+  and `description`.
+- A skill must never tell an agent to spend money or publish without the user asking: building
+  with a real provider and publishing both wait for an explicit request.
+- Keep skills in step with the engine: a skill must never write YAML the current `orc` rejects.
+
+## License
+
+By contributing, you agree that your contributions are licensed under the [Apache License 2.0](LICENSE).
