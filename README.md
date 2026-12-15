@@ -1,0 +1,42 @@
+# ORC starters
+
+Project templates and agent skills for [ORC](https://github.com/layerai/orc), the Open Runtime
+for Creatives.
+
+> Status: early and private, tracking the `orc` engine as it changes.
+
+## Templates
+
+| Template | What it makes |
+| --- | --- |
+| [`liveops-event-pack`](templates/liveops-event-pack) | A two-week in-game event: one mascot and one tagline, cut into 18 UA videos and 6 store tiles across three targets, three locales and two openings |
+
+Templates route every recipe to the built-in `placeholder` provider, so each one validates, plans
+and builds with no account. Route to a real provider plugin when you are ready to generate.
+
+```sh
+cp -R templates/liveops-event-pack ~/my-event
+orc init ~/my-event
+orc plan ~/my-event
+orc build -y ~/my-event
+```
+
+## Agent skills
+
+[`skills/orc`](skills/orc/SKILL.md) teaches a coding agent (Claude Code, Codex, Cursor) to install
+`orc`, start a project from a template, edit documents by the format's rules, and explain a plan.
+
+For Claude Code, copy the skill into a project or your user skills:
+
+```sh
+mkdir -p ~/.claude/skills && cp -R skills/orc ~/.claude/skills/
+```
+
+## Keeping templates valid
+
+Every template must pass `orc validate` and `orc build` with the current engine. Before
+committing:
+
+```sh
+for t in templates/*/; do orc validate "$t" && orc plan "$t"; done
+```

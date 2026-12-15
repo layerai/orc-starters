@@ -1,0 +1,22 @@
+# A LiveOps event pack: one mascot and one tagline, cut into UA videos and
+# store tiles for every target, locale and opening.
+#
+# Every recipe is routed to the built-in placeholder provider, so this
+# template builds end to end with no account. To generate for real, declare
+# a provider plugin and route to it, for example:
+#
+#   plugins:
+#     layer: { source: layerai/orc-plugin-layer, version: "~> 0.1" }
+#   routes:
+#     build:
+#       "*": layer
+version: orc/v1
+kind: Project
+name: liveops-event-pack
+backend: local
+routes:
+  build:
+    "*": placeholder
+locales: [en, de, ja]
+axes:
+  opening: [reward, character]
