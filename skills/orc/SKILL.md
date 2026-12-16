@@ -11,11 +11,11 @@ project, plans what changed since the last build, builds only that, and records 
 
 ## Install
 
-1. Check for Go: `go version`. ORC needs Go 1.27 or newer. If it is missing, tell the user and
-   suggest their usual installer (`mise use go@1.27`, `brew install go`); do not install a
-   toolchain without asking.
-2. Install: `go install github.com/layerai/orc/cmd/orc@latest`, or download a binary from
-   https://github.com/layerai/orc/releases once one is published.
+1. On macOS or Linux with Homebrew: `brew trust layerai/tap`, then `brew install layerai/tap/orc`.
+   Homebrew loads casks only from taps the user trusts, so ask before trusting the tap.
+2. Otherwise, download a binary from https://github.com/layerai/orc/releases, or, with Go 1.27 or
+   newer, `go install github.com/layerai/orc/cmd/orc@latest`. Do not install a toolchain without
+   asking.
 3. Check: `orc --version`.
 
 ## Start a project
@@ -26,9 +26,10 @@ project, plans what changed since the last build, builds only that, and records 
 2. Rename the project in `project.yaml` and replace the example entities, copy and references
    with the user's own.
 3. Run `orc init <dir>`, then `orc validate <dir>` and `orc plan <dir>`.
-4. Templates route every recipe to the built-in `placeholder` provider, so `orc build -y <dir>`
-   runs with no account and makes stand-in outputs. Say so; do not present placeholders as real
-   generations.
+4. Templates route every recipe to the built-in `placeholder` provider and every test to the
+   `placeholder` judge, so `orc build -y <dir>` and `orc test <dir>` run with no account. The
+   outputs are stand-ins and the test verdicts check nothing. Say so; do not present either as
+   real.
 
 ## Editing rules
 
@@ -43,6 +44,13 @@ project, plans what changed since the last build, builds only that, and records 
   project's `axes`. Add a new axis to the project before using it.
 - Entities are identity (characters, products, places, the brand). Raw files a single asset
   consumes are a `Material`, not an entity.
+- Every target a deliverable ships to needs a spec. `targets: { version: ... }` in `project.yaml`
+  pins a release of `layerai/orc-targets`; for a target it lacks, add an `orc-targets/v1` file
+  to the project. Never invent limits for a spec: take them from the destination's documentation.
+- A deliverable's `text` maps the targets' text fields (`primary_text`, `headline`) to copy. A
+  field ships only to the targets that have it, and needs a `locale` matrix axis.
+- `Test` documents are `brand`, `policy`, or a free-text `assert`, scoped by a `selector` that
+  matches labels or axis values. They are judged by the plugin `routes.judge` names.
 
 ## After every edit
 
@@ -50,3 +58,9 @@ Run `orc validate <dir>`; fix every error before going on. Then run `orc plan <d
 user what will be created, rebuilt or retired and why, using the reasons the plan prints. Building
 can spend money once a real provider is routed: run `orc build` only when the user asks, and show
 the plan first.
+
+After a build, run `orc lint <dir>`: it checks copy against each target's text limits (a warning
+shows where text is cut, an error where it is rejected) and the built files against the target's
+media, size and aspect ratio. Fix errors and report warnings. `orc test <dir>` judges each test
+case once and reuses the verdict from `orc.lock` until the test, the output or the judge changes;
+with a real judge it can spend money, so run it when the user asks.
