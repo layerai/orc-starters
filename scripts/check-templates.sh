@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Validates and builds every template in a scratch copy, and checks that a
-# second plan finds nothing left to do.
+# Validates, builds, lints and tests every template in a scratch copy, and
+# checks that a second plan finds nothing left to do.
 set -euo pipefail
 
 status=0
@@ -20,6 +20,12 @@ for template in templates/*/; do
   elif ! grep -q "No changes" <<< "$plan"; then
     echo "::error::template $name still has changes after a build"
     echo "$plan"
+    status=1
+  elif ! orc lint "$work"; then
+    echo "::error::template $name has lint errors"
+    status=1
+  elif ! orc test "$work"; then
+    echo "::error::template $name fails its tests"
     status=1
   else
     echo "ok"

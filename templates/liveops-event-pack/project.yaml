@@ -1,8 +1,10 @@
 # A LiveOps event pack: one mascot and one tagline, cut into UA videos and
 # store tiles for every target, locale and opening.
 #
-# Every recipe is routed to the built-in placeholder provider, so this
-# template builds end to end with no account. To generate for real, declare
+# Every recipe is routed to the built-in placeholder provider, and every test
+# to the placeholder judge, so this template builds and tests end to end with
+# no account. Deliverables are conformed and linted against the target specs
+# pinned under targets. To generate for real, declare
 # a provider plugin and route to it, for example:
 #
 #   plugins:
@@ -17,6 +19,8 @@ backend: local
 routes:
   build:
     "*": placeholder
+  judge: placeholder
 locales: [en, de, ja]
 axes:
   opening: [reward, character]
+targets: { version: 0.2.0 }
