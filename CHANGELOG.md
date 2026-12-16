@@ -11,5 +11,3 @@
 ### Bug Fixes
 
 * pin target specs in the template, and lint and test it ([#4](https://github.com/layerai/orc-starters/issues/4)) ([ba5cb10](https://github.com/layerai/orc-starters/commit/ba5cb10c36513c2dd2dd70849622d1ca24287662))
-
-## Changelog
