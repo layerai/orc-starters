@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Validates, builds, lints and tests every template in a scratch copy, and
-# checks that a second plan finds nothing left to do.
+# Validates, builds, lints, tests and publishes every template in a scratch
+# copy, and checks that a second plan finds nothing left to do.
 set -euo pipefail
 
 status=0
@@ -24,8 +24,12 @@ for template in templates/*/; do
   elif ! orc lint "$work"; then
     echo "::error::template $name has lint errors"
     status=1
-  elif ! orc test "$work"; then
+  elif ! orc test -y "$work"; then
     echo "::error::template $name fails its tests"
+    status=1
+  elif ! published=$(orc publish "$work"); then
+    echo "$published"
+    echo "::error::template $name does not publish"
     status=1
   else
     echo "ok"
