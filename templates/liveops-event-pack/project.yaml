@@ -1,23 +1,23 @@
 # A LiveOps event pack: one mascot and one tagline, cut into UA videos and
 # store tiles for every target, locale and opening.
 #
-# Every recipe is routed to the built-in placeholder provider, and every test
+# Every recipe is routed to the built-in placeholder generator, and every test
 # to the placeholder judge, so this template builds and tests end to end with
 # no account. Deliverables are conformed and linted against the target specs
 # pinned under targets. To generate for real, declare
-# a provider plugin and route to it, for example:
+# a generator plugin and route to it, for example:
 #
 #   plugins:
 #     layer: { source: layerai/orc-plugin-layer, version: "~> 0.1" }
 #   routes:
-#     build:
+#     generate:
 #       "*": layer
 version: orc/v1
 kind: Project
 name: liveops-event-pack
-backend: local
+storage: local
 routes:
-  build:
+  generate:
     "*": placeholder
   judge: placeholder
 locales: [en, de, ja]
