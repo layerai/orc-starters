@@ -1,13 +1,14 @@
 ---
 name: orc
-description: Install the orc CLI (ORC, the Open Runtime for Creatives) and start, edit, validate, plan and build an ORC creative project. Use when the user wants to set up orc, start a creative project from a template, add an entity, copy, asset, deliverable or variant axis, or understand why orc plans to rebuild something.
+description: Install the orc CLI (ORC, the Open Runtime for Creatives) and start, edit, validate, plan, build and publish an ORC creative project. Use when the user wants to set up orc, start a creative project from a template, add an entity, copy, feed, asset, deliverable or variant axis, or understand why orc plans to rebuild something.
 ---
 
 # Working with ORC projects
 
 ORC describes a creative project as YAML documents in a directory. The `orc` CLI validates the
-project, plans what changed since the last build, builds only that, and records the result in
-`orc.lock`.
+project, plans what changed since the last build, builds only that, and records the result in the
+project's state (`.orc/` by default). `orc.lock`, committed with the project, pins its plugins,
+target specs and feed snapshots.
 
 ## Install
 
@@ -51,6 +52,10 @@ project, plans what changed since the last build, builds only that, and records 
   field ships only to the targets that have it, and needs a `locale` matrix axis.
 - `Test` documents are `brand`, `policy`, or a free-text `assert`, scoped by a `selector` that
   matches labels or axis values. They are judged by the plugin `routes.judge` names.
+- A `Feed` is an external JSON source, such as an event calendar. Builds read the snapshot pinned
+  in `orc.lock`, never the live source. `on_change: pin` updates it only on `orc feed update`;
+  `propose` reports a newer snapshot from `orc plan`; `follow` takes it. A deliverable's
+  `expires_with: feed.liveops.end_date` makes `orc publish` take it down after that date.
 
 ## After every edit
 
@@ -62,5 +67,10 @@ the plan first.
 After a build, run `orc lint <dir>`: it checks copy against each target's text limits (a warning
 shows where text is cut, an error where it is rejected) and the built files against the target's
 media, size and aspect ratio. Fix errors and report warnings. `orc test <dir>` judges each test
-case once and reuses the verdict from `orc.lock` until the test, the output or the judge changes;
+case once and reuses the verdict from the state until the test, the output or the judge changes;
 with a real judge it can spend money, so run it when the user asks.
+
+`orc publish <dir>` ships every deliverable that is built, lint-clean and passing its tests, and
+lists the rest with the reason each waits. With no publisher routed, it exports to `dist/` for
+upload by hand. A publisher plugin ships to a live channel: run `orc publish` only when the user
+asks, and show its plan first.
