@@ -27,7 +27,7 @@ target specs and feed snapshots.
 2. Rename the project in `project.yaml` and replace the example entities, copy and references
    with the user's own.
 3. Run `orc init <dir>`, then `orc validate <dir>` and `orc plan <dir>`.
-4. Templates route every recipe to the built-in `placeholder` provider and every test to the
+4. Templates route every recipe to the built-in `placeholder` generator and every test to the
    `placeholder` judge, so `orc build -y <dir>` and `orc test <dir>` run with no account. The
    outputs are stand-ins and the test verdicts check nothing. Say so; do not present either as
    real.
@@ -40,7 +40,7 @@ target specs and feed snapshots.
 - Reference other documents by typed address: `entity.yeti`, `copy.tagline`, `asset.key_art`,
   `feed.liveops.end_date`. Paths to files are relative to the file that holds them.
 - `recipe` names a task such as `image.key_art` or `video.image_to_video`, never a model. Which
-  plugin runs it is decided by `routes.build` in `project.yaml`.
+  plugin runs it is decided by `routes.generate` in `project.yaml`.
 - A deliverable's matrix axes must be `target`, `locale`, or an axis declared under the
   project's `axes`. Add a new axis to the project before using it.
 - Entities are identity (characters, products, places, the brand). Raw files a single asset
@@ -61,7 +61,7 @@ target specs and feed snapshots.
 
 Run `orc validate <dir>`; fix every error before going on. Then run `orc plan <dir>` and tell the
 user what will be created, rebuilt or retired and why, using the reasons the plan prints. Building
-can spend money once a real provider is routed: run `orc build` only when the user asks, and show
+can spend money once a real generator is routed: run `orc build` only when the user asks, and show
 the plan first.
 
 After a build, run `orc lint <dir>`: it checks copy against each target's text limits (a warning

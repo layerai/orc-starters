@@ -8,8 +8,8 @@ the same Code of Conduct, pull request process and [DCO](https://developercertif
 
 - A template is a complete project under `templates/<name>/` that passes `orc validate` and
   `orc build` with the current engine.
-- Route every recipe to the built-in `placeholder` provider, so the template builds with no
-  account. Show how to switch to a real provider in a comment in `project.yaml`.
+- Route every recipe to the built-in `placeholder` generator, so the template builds with no
+  account. Show how to switch to a real generator in a comment in `project.yaml`.
 - Keep reference files tiny stand-ins; never commit real brand assets you do not own.
 - Add the template to the table in the README.
 
@@ -18,7 +18,7 @@ the same Code of Conduct, pull request process and [DCO](https://developercertif
 - A skill is a directory under `skills/<name>/` with a `SKILL.md` whose front matter has `name`
   and `description`.
 - A skill must never tell an agent to spend money or publish without the user asking: building
-  with a real provider and publishing both wait for an explicit request.
+  with a real generator and publishing both wait for an explicit request.
 - Keep skills in step with the engine: a skill must never write YAML the current `orc` rejects.
 
 ## License

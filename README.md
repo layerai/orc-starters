@@ -11,8 +11,8 @@ for Creatives.
 | --- | --- |
 | [`liveops-event-pack`](templates/liveops-event-pack) | A two-week in-game event: one mascot and one tagline, cut into 18 UA videos and 6 store tiles across three targets, three locales and two openings |
 
-Templates route every recipe to the built-in `placeholder` provider, so each one validates, plans
-and builds with no account. Route to a real provider plugin when you are ready to generate.
+Templates route every recipe to the built-in `placeholder` generator, so each one validates, plans
+and builds with no account. Route to a real generator plugin when you are ready to generate.
 
 ```sh
 cp -R templates/liveops-event-pack ~/my-event
