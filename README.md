@@ -19,7 +19,11 @@ cp -R templates/liveops-event-pack ~/my-event
 orc init ~/my-event
 orc plan ~/my-event
 orc build -y ~/my-event
+orc report ~/my-event -o ~/my-event/report.html
 ```
+
+`orc report` writes one self-contained HTML page: the project's graph, what the last build did,
+lint, tests and previews of every output. Open it in any browser; it needs no server.
 
 ## Agent skills
 

@@ -31,6 +31,9 @@ for template in templates/*/; do
     echo "$published"
     echo "::error::template $name does not publish"
     status=1
+  elif ! orc report "$work" -o "$work/report.html" 2> /dev/null; then
+    echo "::error::orc report failed on template $name"
+    status=1
   else
     echo "ok"
   fi
