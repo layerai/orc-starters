@@ -74,3 +74,9 @@ with a real judge it can spend money, so run it when the user asks.
 lists the rest with the reason each waits. With no publisher routed, it exports to `dist/` for
 upload by hand. A publisher plugin ships to a live channel: run `orc publish` only when the user
 asks, and show its plan first.
+
+To show the user where the project stands, run `orc report <dir> -o <dir>/report.html` and give
+them the file. It is one self-contained page: the graph with what is current or stale, the last
+build, lint, tests, what `orc publish` would do, and previews of the built outputs. It only reads,
+so run it whenever it helps. `--format csv` gives a row per node, and `--format json` the whole
+model.
