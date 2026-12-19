@@ -1,0 +1,28 @@
+# App store screenshots made on your own machine: two captioned screenshots in
+# three locales, for the App Store's 6.9-inch iPhone size and Google Play
+# phones.
+#
+# Images are routed to the ComfyUI plugin. With ComfyUI on this machine,
+# nothing leaves it: no account and no API key. Start ComfyUI (it listens on
+# http://127.0.0.1:8188), put the model files the plugin's README lists in its
+# models/ folders, then run orc init, which asks you to approve that host.
+# Each screenshot starts from a capture of the app in screens/, so the plugin
+# runs its edit workflow (Qwen-Image-Edit), which also draws the caption.
+# Replace the stand-in captures with your own; check every locale's caption by
+# eye, since a model can misspell text.
+#
+# Neither screenshot size is in a release of layerai/orc-targets yet, so both
+# specs are in targets/, unverified until checked against the stores' pages.
+# Tests go to the placeholder judge, which passes them without checking.
+version: orc/v1
+kind: Project
+name: app-store-screenshots
+plugins:
+  comfy: { source: layerai/orc-plugin-comfy, version: "~> 0.1" }
+storage: local
+routes:
+  generate:
+    "image.*": comfy
+  judge: placeholder
+locales: [en, de, ja]
+targets: { version: 0.4.0 }

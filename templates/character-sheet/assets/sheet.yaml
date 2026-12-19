@@ -1,0 +1,41 @@
+# The views of the sheet. Each one starts from Pip's references, so a change
+# to a reference redraws all of them.
+version: orc/v1
+kind: Asset
+name: portrait
+recipe: image.character
+prompt: Head and shoulders portrait, friendly smile, plain light gray background
+uses: [entity.pip]
+aspect_ratio: "1:1"
+---
+version: orc/v1
+kind: Asset
+name: side_view
+recipe: image.character
+prompt: Full body, standing, seen from the left side, plain light gray background
+uses: [entity.pip]
+aspect_ratio: "1:1"
+---
+version: orc/v1
+kind: Asset
+name: pose_run
+recipe: image.character
+prompt: Full body, running toward the viewer, scarf trailing, plain light gray background
+uses: [entity.pip]
+aspect_ratio: "1:1"
+---
+version: orc/v1
+kind: Asset
+name: pose_deliver
+recipe: image.character
+prompt: Full body, handing over a parcel with both paws, plain light gray background
+uses: [entity.pip]
+aspect_ratio: "1:1"
+---
+version: orc/v1
+kind: Asset
+name: spotlight
+recipe: image.key_art
+prompt: Pip leaping between rooftops of a seaside town at golden hour, parcel in paw
+uses: [entity.pip]
+aspect_ratio: "16:9"

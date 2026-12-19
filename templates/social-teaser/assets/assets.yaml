@@ -1,0 +1,20 @@
+version: orc/v1
+kind: Asset
+name: key_art
+recipe: image.key_art
+prompt: >-
+  A small paper airship drifting over a floating island town at sunrise, warm
+  light, soft clouds, painterly game key art
+aspect_ratio: "9:16"
+seed: 7
+---
+# Video is not cropped to fit a target, so the clip is made in the targets'
+# 9:16, from key art drawn in that shape.
+version: orc/v1
+kind: Asset
+name: teaser
+recipe: video.image_to_video
+from: asset.key_art
+prompt: The airship glides forward, clouds drift past, the camera slowly rises
+aspect_ratio: "9:16"
+duration: 5s

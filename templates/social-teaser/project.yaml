@@ -1,0 +1,26 @@
+# The smallest project that generates on your own machine: one image, animated
+# into one 5-second clip, shipped to Reels and TikTok in three locales with the
+# tagline as the ad's text.
+#
+# Both recipes are routed to the ComfyUI plugin. With ComfyUI on this machine,
+# nothing leaves it: no account and no API key. Start ComfyUI (it listens on
+# http://127.0.0.1:8188), put the model files the plugin's README lists in its
+# models/ folders, then run orc init, which asks you to approve that host.
+# key_art has no input images, so it runs text_to_image (Z-Image Turbo);
+# teaser runs image_to_video (Wan 2.2 TI2V 5B). Both are small enough for a
+# single consumer GPU or an Apple silicon Mac, the video taking the longest.
+#
+# The test goes to the placeholder judge, which passes it without checking.
+version: orc/v1
+kind: Project
+name: social-teaser
+plugins:
+  comfy: { source: layerai/orc-plugin-comfy, version: "~> 0.1" }
+storage: local
+routes:
+  generate:
+    "image.*": comfy
+    "video.*": comfy
+  judge: placeholder
+locales: [en, de, ja]
+targets: { version: 0.4.0 }

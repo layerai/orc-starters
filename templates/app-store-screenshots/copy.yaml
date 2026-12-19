@@ -1,0 +1,15 @@
+version: orc/v1
+kind: Copy
+name: caption_build
+text:
+  en: Build your sky island
+  de: Bau deine Himmelsinsel
+  ja: 空の島をつくろう
+---
+version: orc/v1
+kind: Copy
+name: caption_explore
+text:
+  en: Explore with friends
+  de: Entdecke mit Freunden
+  ja: 友だちと冒険しよう

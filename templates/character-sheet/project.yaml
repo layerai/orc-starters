@@ -1,0 +1,26 @@
+# A character sheet made on your own machine: one character's references
+# drawn into a portrait, a side view and two action poses for the team to
+# review, and a store spotlight for every store and locale.
+#
+# Images are routed to the ComfyUI plugin. With ComfyUI on this machine,
+# nothing leaves it: no account and no API key. Start ComfyUI (it listens on
+# http://127.0.0.1:8188), put the model files the plugin's README lists in its
+# models/ folders, then run orc init, which asks you to approve that host.
+# Every asset uses entity.pip, whose reference images make the plugin run its
+# edit workflow (Qwen-Image-Edit), which keeps the character on model.
+# Replace the stand-in references in entities/refs with your character's art:
+# the closer they are to finished art, the more the sheet looks like it.
+#
+# Tests go to the placeholder judge, which passes them without checking.
+version: orc/v1
+kind: Project
+name: character-sheet
+plugins:
+  comfy: { source: layerai/orc-plugin-comfy, version: "~> 0.1" }
+storage: local
+routes:
+  generate:
+    "image.*": comfy
+  judge: placeholder
+locales: [en, de, ja]
+targets: { version: 0.4.0 }

@@ -1,0 +1,18 @@
+# The review sheet: every view, cut to the team's own studio.sheet target
+# (targets/studio_sheet.yaml).
+version: orc/v1
+kind: Deliverable
+name: sheet
+labels: { use: review }
+from: [asset.portrait, asset.side_view, asset.pose_run, asset.pose_deliver]
+matrix:
+  target: [studio.sheet]
+---
+version: orc/v1
+kind: Deliverable
+name: spotlight
+labels: { use: store }
+from: asset.spotlight
+matrix:
+  target: [ios.promo, gplay.feature]
+  locale: project.locales

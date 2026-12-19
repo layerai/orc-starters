@@ -7,14 +7,15 @@ for Creatives.
 
 ## Templates
 
+These templates build with no account and no GPU. Every recipe goes to the built-in `placeholder`
+generator, which makes stand-in outputs:
+
 | Template | What it makes |
 | --- | --- |
 | [`liveops-event-pack`](templates/liveops-event-pack) | A two-week in-game event: one mascot and one tagline, cut into 18 UA videos and 6 store tiles across three targets, three locales and two openings |
 
-Templates route every recipe to the built-in `placeholder` generator, so each one validates, plans
-and builds with no account. Route to a real generator plugin when you are ready to generate.
-
-Each release attaches every template as `<name>.tar.gz`, its files at the archive's root:
+Route to a real generator plugin when you are ready to generate. Each release attaches every
+template as `<name>.tar.gz`, its files at the archive's root:
 
 ```sh
 mkdir -p ~/my-event
@@ -27,6 +28,38 @@ orc report ~/my-event -o ~/my-event/report.html
 
 `orc report` writes one self-contained HTML page: the project's graph, what the last build did,
 lint, tests and previews of every output. Open it in any browser; it needs no server.
+
+### Local templates
+
+These templates generate real images and video on your own machine, with the
+[ComfyUI plugin](https://github.com/layerai/orc-plugin-comfy). Nothing leaves the machine, and
+there is no account or API key:
+
+| Template | What it makes | Models |
+| --- | --- | --- |
+| [`social-teaser`](templates/social-teaser) | The smallest: one key art animated into a 5-second clip, shipped to Reels and TikTok in three locales | Z-Image Turbo, Wan 2.2 TI2V 5B |
+| [`character-sheet`](templates/character-sheet) | A character's references drawn into a portrait, a side view and two poses for review, and a store spotlight | Qwen-Image-Edit |
+| [`app-store-screenshots`](templates/app-store-screenshots) | Two captioned screenshots from app captures, for iPhone 6.9-inch and Google Play phones in three locales | Qwen-Image-Edit |
+| [`liveops-event-pack-local`](templates/liveops-event-pack-local) | `liveops-event-pack` with real generation: key art, a 9:16 hero clip, UA videos and store tiles. It has no voiceover, since the plugin makes no audio | Qwen-Image-Edit, Wan 2.2 TI2V 5B |
+
+1. Install and start [ComfyUI](https://github.com/comfyanonymous/ComfyUI). It listens on
+   `http://127.0.0.1:8188`.
+2. Download the model files the template uses into ComfyUI's `models/` folders. The plugin's
+   [README](https://github.com/layerai/orc-plugin-comfy#model-files) lists each file and its folder.
+3. Unpack the template and build it. `orc init` installs the plugin and asks you to approve
+   `127.0.0.1`, the only host it may call:
+
+   ```sh
+   mkdir -p ~/my-teaser
+   curl -fsSL https://github.com/layerai/orc-starters/releases/latest/download/social-teaser.tar.gz | tar -xz -C ~/my-teaser
+   orc init ~/my-teaser
+   orc plan ~/my-teaser
+   orc build -y ~/my-teaser
+   orc report ~/my-teaser -o ~/my-teaser/report.html
+   ```
+
+Replace the stand-in references and captures with your own art before you judge the results.
+Tests go to the `placeholder` judge, which passes every case without checking it.
 
 ## With a coding agent
 
@@ -42,12 +75,16 @@ in [layerai/orc](https://github.com/layerai/orc), next to the CLI they describe.
 
 ## Keeping templates valid
 
-Every template must pass `orc validate` and `orc build` with the current engine. Before
-committing:
+Every template must pass `orc validate` and `orc plan` with the current engine, and every
+template without plugins must build, lint, test and publish too. CI runs this check; to run it
+yourself before committing:
 
 ```sh
-for t in templates/*/; do orc validate "$t" && orc plan "$t"; done
+scripts/check-templates.sh
 ```
+
+CI has no ComfyUI, so it does not build the local templates. Build one with ComfyUI running before
+you change it.
 
 ## Contributing
 

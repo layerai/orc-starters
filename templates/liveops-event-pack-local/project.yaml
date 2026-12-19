@@ -1,0 +1,35 @@
+# A LiveOps event pack that generates on your own machine: one mascot and one
+# tagline, cut into UA videos and store tiles for every target, locale and
+# opening.
+#
+# Images and video are routed to the ComfyUI plugin, which runs ComfyUI's own
+# workflows on a server you run. With ComfyUI on this machine, nothing leaves
+# it: no account and no API key. Start ComfyUI (it listens on
+# http://127.0.0.1:8188), put the model files the plugin's README lists in its
+# models/ folders, then run orc init, which asks you to approve that host.
+# key_art uses the yeti's reference images, so it runs the edit workflow
+# (Qwen-Image-Edit); hero_clip runs image_to_video (Wan 2.2 TI2V 5B).
+#
+# The plugin makes no audio, so unlike liveops-event-pack this template has no
+# voiceover. Tests go to the placeholder judge, which passes them without
+# checking. Point server at another machine to generate on a GPU box:
+#
+#   comfy:
+#     source: layerai/orc-plugin-comfy
+#     version: "~> 0.1"
+#     config: { server: "http://gpu-box.internal:8188" }
+version: orc/v1
+kind: Project
+name: liveops-event-pack-local
+plugins:
+  comfy: { source: layerai/orc-plugin-comfy, version: "~> 0.1" }
+storage: local
+routes:
+  generate:
+    "image.*": comfy
+    "video.*": comfy
+  judge: placeholder
+locales: [en, de, ja]
+axes:
+  opening: [reward, character]
+targets: { version: 0.4.0 }

@@ -1,0 +1,12 @@
+# The team's own target for review sheets: square images at 1024 pixels, the
+# size the views are drawn at. It is not a destination's spec, so it has no
+# source and orc lint lists it as unverified. Change it to what your review
+# tool or art bible asks for.
+version: orc-targets/v1
+id: studio.sheet
+network: studio
+placement: Character sheet view
+media: [image]
+aspect_ratios: ["1:1"]
+size: [1024, 1024]
+verified: false
