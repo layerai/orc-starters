@@ -1,6 +1,6 @@
 # ORC starters
 
-Project templates and agent skills for [ORC](https://github.com/layerai/orc), the Open Runtime
+Project templates for [ORC](https://github.com/layerai/orc), the Open Runtime
 for Creatives.
 
 > Status: early, tracking the `orc` engine as it changes.
@@ -14,8 +14,12 @@ generator, which makes stand-in outputs:
 | --- | --- |
 | [`liveops-event-pack`](templates/liveops-event-pack) | A two-week in-game event: one mascot and one tagline, cut into 18 UA videos and 6 store tiles across three targets, three locales and two openings |
 
+Route to a real generator plugin when you are ready to generate. Each release attaches every
+template as `<name>.tar.gz`, its files at the archive's root:
+
 ```sh
-cp -R templates/liveops-event-pack ~/my-event
+mkdir -p ~/my-event
+curl -fsSL https://github.com/layerai/orc-starters/releases/latest/download/liveops-event-pack.tar.gz | tar -xz -C ~/my-event
 orc init ~/my-event
 orc plan ~/my-event
 orc build -y ~/my-event
@@ -42,11 +46,12 @@ there is no account or API key:
    `http://127.0.0.1:8188`.
 2. Download the model files the template uses into ComfyUI's `models/` folders. The plugin's
    [README](https://github.com/layerai/orc-plugin-comfy#model-files) lists each file and its folder.
-3. Copy the template and build it. `orc init` installs the plugin and asks you to approve
+3. Unpack the template and build it. `orc init` installs the plugin and asks you to approve
    `127.0.0.1`, the only host it may call:
 
    ```sh
-   cp -R templates/social-teaser ~/my-teaser
+   mkdir -p ~/my-teaser
+   curl -fsSL https://github.com/layerai/orc-starters/releases/latest/download/social-teaser.tar.gz | tar -xz -C ~/my-teaser
    orc init ~/my-teaser
    orc plan ~/my-teaser
    orc build -y ~/my-teaser
@@ -56,16 +61,17 @@ there is no account or API key:
 Replace the stand-in references and captures with your own art before you judge the results.
 Tests go to the `placeholder` judge, which passes every case without checking it.
 
-## Agent skills
+## With a coding agent
 
-[`skills/orc`](skills/orc/SKILL.md) teaches a coding agent (Claude Code, Codex, Cursor) to install
-`orc`, start a project from a template, edit documents by the format's rules, and explain a plan.
+Paste this into a coding agent that can run commands (Claude Code, Codex, Cursor):
 
-For Claude Code, copy the skill into a project or your user skills:
-
-```sh
-mkdir -p ~/.claude/skills && cp -R skills/orc ~/.claude/skills/
+```text
+Set up ORC for me: read https://opencreativeruntime.com/agents.md and follow it.
 ```
+
+It installs `orc` and starts a project from the latest release of these templates. The guide and
+the [orc skill](https://github.com/layerai/orc/tree/main/skills/orc) agents use for ORC work live
+in [layerai/orc](https://github.com/layerai/orc), next to the CLI they describe.
 
 ## Keeping templates valid
 
