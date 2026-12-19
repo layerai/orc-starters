@@ -1,0 +1,10 @@
+# Captures of the app, one per screenshot.
+version: orc/v1
+kind: Material
+name: screen_build
+files: screens/build.png
+---
+version: orc/v1
+kind: Material
+name: screen_explore
+files: screens/explore.png

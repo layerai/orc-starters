@@ -1,0 +1,17 @@
+version: orc/v1
+kind: Deliverable
+name: screenshot_1
+labels: { use: store }
+from: asset.shot_build
+matrix:
+  target: [ios.iphone_6_9, gplay.phone_screenshot]
+  locale: project.locales
+---
+version: orc/v1
+kind: Deliverable
+name: screenshot_2
+labels: { use: store }
+from: asset.shot_explore
+matrix:
+  target: [ios.iphone_6_9, gplay.phone_screenshot]
+  locale: project.locales

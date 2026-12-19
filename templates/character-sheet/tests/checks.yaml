@@ -1,0 +1,10 @@
+version: orc/v1
+kind: Test
+name: on_model
+assert: Pip is an orange fox with a blue scarf and a leather satchel
+---
+version: orc/v1
+kind: Test
+name: one_character
+selector: { use: review }
+assert: the image shows Pip alone, with no other character

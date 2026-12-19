@@ -7,11 +7,16 @@ the same Code of Conduct, pull request process and [DCO](https://developercertif
 ## Templates
 
 - A template is a complete project under `templates/<name>/` that passes `orc validate` and
-  `orc build` with the current engine.
+  `orc plan` with the current engine.
 - Route every recipe to the built-in `placeholder` generator, so the template builds with no
   account. Show how to switch to a real generator in a comment in `project.yaml`.
+- A local template is the exception: it routes to the ComfyUI plugin, so it generates on the
+  user's own machine with no account. It names the models it runs in `project.yaml`, routes only
+  recipes the plugin makes, and has real PNG or JPEG references, since ComfyUI cannot load
+  anything else. CI only validates and plans it, so build it against ComfyUI before you open the
+  pull request.
 - Keep reference files tiny stand-ins; never commit real brand assets you do not own.
-- Add the template to the table in the README.
+- Add the template to its table in the README.
 
 ## Skills
 

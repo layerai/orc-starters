@@ -24,13 +24,37 @@ target specs and feed snapshots.
 1. Copy a template from this repository's `templates/` into the user's chosen directory. Ask
    which template fits when it is not obvious:
    - `liveops-event-pack`: a mascot and a tagline cut into UA videos and store tiles.
+   - `social-teaser` (local): one key art animated into a short clip for Reels and TikTok.
+   - `character-sheet` (local): a character's references drawn into views and poses.
+   - `app-store-screenshots` (local): captioned App Store and Google Play screenshots.
+   - `liveops-event-pack-local` (local): `liveops-event-pack` generated for real, without audio.
 2. Rename the project in `project.yaml` and replace the example entities, copy and references
    with the user's own.
-3. Run `orc init <dir>`, then `orc validate <dir>` and `orc plan <dir>`.
+3. Run `orc init <dir>`, then `orc validate <dir>` and `orc plan <dir>`. A project that declares
+   plugins needs the user's approval first: see [Approving plugins](#approving-plugins).
 4. Templates route every recipe to the built-in `placeholder` generator and every test to the
    `placeholder` judge, so `orc build -y <dir>` and `orc test <dir>` run with no account. The
    outputs are stand-ins and the test verdicts check nothing. Say so; do not present either as
    real.
+5. Local templates route images and video to the ComfyUI plugin instead, which generates on a
+   ComfyUI server the user runs, by default on their own machine. Before building, check that
+   ComfyUI answers (`curl -s http://127.0.0.1:8188/system_stats`) and that the user has the
+   model files the template's `project.yaml` names. Building takes minutes and loads the GPU,
+   so build only when the user asks. Tests still go to the `placeholder` judge.
+
+## Approving plugins
+
+`orc init` installs each plugin the project declares and asks to approve what it asks for: the
+hosts it may call and the credentials it needs. `orc.lock` records the approval, and `orc`
+enforces it on every call. The prompt needs a terminal, which an agent does not have.
+
+1. Read `plugins` in `project.yaml` and tell the user which plugins `orc init` will install, from
+   which source. The plugin's README says which hosts and credentials it asks for. Ask them to
+   approve.
+2. Only once they approve, run `orc init -y <dir>`, and show the user the hosts and credentials it
+   printed for each plugin. Never pass `-y` on your own: it approves whatever a plugin asks for.
+3. If a plugin asks for more than it was approved for, `orc init` asks again. Treat that as a new
+   approval: tell the user what changed before running `-y` again.
 
 ## Editing rules
 

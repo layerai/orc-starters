@@ -1,0 +1,10 @@
+# The event calendar. Point source at your live-ops CMS, such as
+# https://cms.example.com/events/winter.json; orc pins a snapshot of it in
+# orc.lock, and ua_video comes down from every channel after end_date.
+version: orc/v1
+kind: Feed
+name: liveops
+source: file://feeds/winter.json
+use: facts
+on_change: follow
+auto_publish: false

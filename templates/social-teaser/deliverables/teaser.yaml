@@ -1,0 +1,9 @@
+version: orc/v1
+kind: Deliverable
+name: teaser
+labels: { channel: paid }
+from: asset.teaser
+text: { primary_text: copy.tagline }
+matrix:
+  target: [meta.reels, tiktok.in_feed]
+  locale: project.locales

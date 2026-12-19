@@ -1,0 +1,6 @@
+version: orc/v1
+kind: Entity
+name: skyforge
+type: brand
+palette: ["#2B4F7A", "#F2B33D", "#FDF6E9"]
+refs: [brand/logo.svg]
