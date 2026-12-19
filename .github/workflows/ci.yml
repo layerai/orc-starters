@@ -18,8 +18,7 @@ jobs:
       - run: shellcheck scripts/*.sh
       - run: uvx --from yamllint==1.38.0 yamllint --strict .
 
-  # Every template must validate and build with the current engine, and every
-  # skill must declare its name and description.
+  # Every template must validate and build with the current engine.
   test:
     runs-on: ubuntu-latest
     steps:
@@ -34,4 +33,24 @@ jobs:
           go install github.com/layerai/orc/cmd/orc@main
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - run: scripts/check-templates.sh
-      - run: scripts/check-skills.sh
+      - run: scripts/pack-templates.sh dist
+
+  # Each release attaches the templates, and orc's agents.md unpacks the latest
+  # with the latest orc release, so they must build with that too, not only
+  # with orc's main.
+  test-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # orc also releases its SDK (sdk/v...): take the newest v tag.
+      - name: Install the latest orc release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release list -R layerai/orc --exclude-pre-releases --json tagName \
+            -q '[.[] | select(.tagName | test("^v[0-9]"))][0].tagName')
+          gh release download "$tag" -R layerai/orc --pattern "orc_${tag#v}_linux_amd64.tar.gz" -O - |
+            tar -xz -C "$RUNNER_TEMP" orc
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: orc --version
+      - run: scripts/check-templates.sh

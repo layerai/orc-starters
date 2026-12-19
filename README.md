@@ -1,6 +1,6 @@
 # ORC starters
 
-Project templates and agent skills for [ORC](https://github.com/layerai/orc), the Open Runtime
+Project templates for [ORC](https://github.com/layerai/orc), the Open Runtime
 for Creatives.
 
 > Status: early, tracking the `orc` engine as it changes.
@@ -14,8 +14,11 @@ for Creatives.
 Templates route every recipe to the built-in `placeholder` generator, so each one validates, plans
 and builds with no account. Route to a real generator plugin when you are ready to generate.
 
+Each release attaches every template as `<name>.tar.gz`, its files at the archive's root:
+
 ```sh
-cp -R templates/liveops-event-pack ~/my-event
+mkdir -p ~/my-event
+curl -fsSL https://github.com/layerai/orc-starters/releases/latest/download/liveops-event-pack.tar.gz | tar -xz -C ~/my-event
 orc init ~/my-event
 orc plan ~/my-event
 orc build -y ~/my-event
@@ -25,16 +28,17 @@ orc report ~/my-event -o ~/my-event/report.html
 `orc report` writes one self-contained HTML page: the project's graph, what the last build did,
 lint, tests and previews of every output. Open it in any browser; it needs no server.
 
-## Agent skills
+## With a coding agent
 
-[`skills/orc`](skills/orc/SKILL.md) teaches a coding agent (Claude Code, Codex, Cursor) to install
-`orc`, start a project from a template, edit documents by the format's rules, and explain a plan.
+Paste this into a coding agent that can run commands (Claude Code, Codex, Cursor):
 
-For Claude Code, copy the skill into a project or your user skills:
-
-```sh
-mkdir -p ~/.claude/skills && cp -R skills/orc ~/.claude/skills/
+```text
+Set up ORC for me: read https://opencreativeruntime.com/agents.md and follow it.
 ```
+
+It installs `orc` and starts a project from the latest release of these templates. The guide and
+the [orc skill](https://github.com/layerai/orc/tree/main/skills/orc) agents use for ORC work live
+in [layerai/orc](https://github.com/layerai/orc), next to the CLI they describe.
 
 ## Keeping templates valid
 
