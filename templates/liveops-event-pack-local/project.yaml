@@ -8,7 +8,9 @@
 # http://127.0.0.1:8188), put the model files the plugin's README lists in its
 # models/ folders, then run orc init, which asks you to approve that host.
 # key_art uses the yeti's reference images, so it runs the edit workflow
-# (Qwen-Image-Edit); hero_clip runs image_to_video (Wan 2.2 TI2V 5B).
+# (Qwen-Image-Edit); hero_clip runs image_to_video (Wan 2.2 TI2V 5B). The
+# config below swaps in Qwen-Image-Edit's 4-step Lightning build: about a
+# minute an image on an Apple M-series Mac, against about 17 at 40 steps.
 #
 # The plugin makes no audio, so unlike liveops-event-pack this template has no
 # voiceover. Tests go to the placeholder judge, which passes them without
@@ -22,7 +24,15 @@ version: orc/v1
 kind: Project
 name: liveops-event-pack-local
 plugins:
-  comfy: { source: layerai/orc-plugin-comfy, version: "~> 0.1" }
+  comfy:
+    source: layerai/orc-plugin-comfy
+    version: "~> 0.1"
+    config:
+      models:
+        edit:
+          # Qwen-Image-Edit 2511 with the 4-step Lightning weights merged in, so each
+          # image samples in 4 steps at cfg 1 (set on every image asset).
+          diffusion_model: qwen_image_edit_2511_fp8_e4m3fn_scaled_lightning_comfyui_4steps_v1.0.safetensors
 storage: local
 routes:
   generate:
