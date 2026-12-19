@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.2.0](https://github.com/layerai/orc-starters/compare/v0.1.1...v0.2.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* skills/orc is gone; install the skill from
+* the template needs an orc release with layerai/orc#54; orc 0.6.0 rejects its storage and routes.generate keys.
+
+### Features
+
+* attach templates to releases; the orc skill moves to layerai/orc ([#12](https://github.com/layerai/orc-starters/issues/12)) ([15a391f](https://github.com/layerai/orc-starters/commit/15a391f4402fc6c9245d7b94dfb285dfa0e1ad27))
+* show orc report in the quickstart, the skill and the template check ([#10](https://github.com/layerai/orc-starters/issues/10)) ([1b75f37](https://github.com/layerai/orc-starters/commit/1b75f373c282ab65f5e29f2ce40e31ad028f3a07))
+* use orc's generator and storage names ([#11](https://github.com/layerai/orc-starters/issues/11)) ([2a99711](https://github.com/layerai/orc-starters/commit/2a99711c7fe377a4abdf3c7e30655072ec2cd1cf))
+
+
+### Bug Fixes
+
+* pin the template's event calendar from a local file ([#8](https://github.com/layerai/orc-starters/issues/8)) ([fedda6e](https://github.com/layerai/orc-starters/commit/fedda6e949ec1086918250975a60c0dc74e72c10))
+
 ## [0.1.1](https://github.com/layerai/orc-starters/compare/v0.1.0...v0.1.1) (2026-12-16)
 
 
