@@ -13,6 +13,8 @@ prompt: >-
   bright gradient background, with the caption in large bold letters above it
 width: 720
 height: 1568
+steps: 4
+cfg: 1
 ---
 version: orc/v1
 kind: Asset
@@ -27,3 +29,5 @@ prompt: >-
   bright gradient background, with the caption in large bold letters above it
 width: 720
 height: 1568
+steps: 4
+cfg: 1

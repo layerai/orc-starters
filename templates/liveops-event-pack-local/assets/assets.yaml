@@ -5,6 +5,8 @@ recipe: image.key_art
 prompt: The yeti at the festival gate, lanterns, night
 uses: [entity.yeti, entity.frostfall]
 aspect_ratio: "16:9"
+steps: 4
+cfg: 1
 ---
 # Video is not cropped to fit a target, so the clip is made in the targets'
 # 9:16, from key art drawn in that shape.
@@ -15,6 +17,8 @@ recipe: image.key_art
 prompt: The yeti at the festival gate, lanterns, night, full body, tall frame
 uses: [entity.yeti, entity.frostfall]
 aspect_ratio: "9:16"
+steps: 4
+cfg: 1
 ---
 version: orc/v1
 kind: Asset

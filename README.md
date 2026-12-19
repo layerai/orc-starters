@@ -38,14 +38,19 @@ there is no account or API key:
 | Template | What it makes | Models |
 | --- | --- | --- |
 | [`social-teaser`](templates/social-teaser) | The smallest: one key art animated into a 5-second clip, shipped to Reels and TikTok in three locales | Z-Image Turbo, Wan 2.2 TI2V 5B |
-| [`character-sheet`](templates/character-sheet) | A character's references drawn into a portrait, a side view and two poses for review, and a store spotlight | Qwen-Image-Edit |
-| [`app-store-screenshots`](templates/app-store-screenshots) | Two captioned screenshots from app captures, for iPhone 6.9-inch and Google Play phones in three locales | Qwen-Image-Edit |
-| [`liveops-event-pack-local`](templates/liveops-event-pack-local) | `liveops-event-pack` with real generation: key art, a 9:16 hero clip, UA videos and store tiles. It has no voiceover, since the plugin makes no audio | Qwen-Image-Edit, Wan 2.2 TI2V 5B |
+| [`character-sheet`](templates/character-sheet) | A character's references drawn into a portrait, a side view and two poses for review, and a store spotlight | Qwen-Image-Edit Lightning |
+| [`app-store-screenshots`](templates/app-store-screenshots) | Two captioned screenshots from app captures, for iPhone 6.9-inch and Google Play phones in three locales | Qwen-Image-Edit Lightning |
+| [`liveops-event-pack-local`](templates/liveops-event-pack-local) | `liveops-event-pack` with real generation: key art, a 9:16 hero clip, UA videos and store tiles. It has no voiceover, since the plugin makes no audio | Qwen-Image-Edit Lightning, Wan 2.2 TI2V 5B |
 
 1. Install and start [ComfyUI](https://github.com/comfyanonymous/ComfyUI). It listens on
    `http://127.0.0.1:8188`.
 2. Download the model files the template uses into ComfyUI's `models/` folders. The plugin's
    [README](https://github.com/layerai/orc-plugin-comfy#model-files) lists each file and its folder.
+   The Qwen-Image-Edit templates use its 4-step Lightning build in place of the plugin's default
+   diffusion model, about a minute an image on an Apple M-series Mac instead of about 17:
+   `qwen_image_edit_2511_fp8_e4m3fn_scaled_lightning_comfyui_4steps_v1.0.safetensors` from
+   [lightx2v/Qwen-Image-Edit-2511-Lightning](https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning/tree/main),
+   in `diffusion_models`. Its text encoder and VAE are the ones the plugin lists.
 3. Unpack the template and build it. `orc init` installs the plugin and asks you to approve
    `127.0.0.1`, the only host it may call:
 
