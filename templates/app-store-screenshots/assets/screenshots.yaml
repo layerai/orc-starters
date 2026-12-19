@@ -1,0 +1,29 @@
+# One screenshot per locale: the capture in a phone frame, under its caption.
+# 720x1568 is close to the App Store's shape; each target crops and scales it.
+version: orc/v1
+kind: Asset
+name: shot_build
+recipe: image.screenshot
+from: material.screen_build
+uses: [entity.skyforge]
+text: copy.caption_build
+per: locale
+prompt: >-
+  App store screenshot: this game screen inside a modern phone frame, on a
+  bright gradient background, with the caption in large bold letters above it
+width: 720
+height: 1568
+---
+version: orc/v1
+kind: Asset
+name: shot_explore
+recipe: image.screenshot
+from: material.screen_explore
+uses: [entity.skyforge]
+text: copy.caption_explore
+per: locale
+prompt: >-
+  App store screenshot: this game screen inside a modern phone frame, on a
+  bright gradient background, with the caption in large bold letters above it
+width: 720
+height: 1568

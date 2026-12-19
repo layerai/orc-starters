@@ -1,0 +1,7 @@
+version: orc/v1
+kind: Copy
+name: tagline
+text:
+  en: Season two lands Friday
+  de: Staffel zwei startet am Freitag
+  ja: シーズン2は金曜日スタート

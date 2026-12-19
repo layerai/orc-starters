@@ -1,0 +1,11 @@
+version: orc/v1
+kind: Test
+name: brand
+type: brand
+entity: entity.skyforge
+---
+version: orc/v1
+kind: Test
+name: caption
+selector: { use: store }
+assert: the caption is spelled exactly as in the copy, and nothing else is written

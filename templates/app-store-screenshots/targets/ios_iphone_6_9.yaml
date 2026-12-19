@@ -1,0 +1,15 @@
+# The App Store's screenshots for iPhones with the large Dynamic Island
+# display (6.9-inch). App Store Connect Help lists 1320 x 2868 pixels among
+# the portrait sizes it accepts, in .jpeg, .jpg or .png without alpha. Left
+# unverified: check the page and set verified: true with the date you did.
+version: orc-targets/v1
+id: ios.iphone_6_9
+network: apple
+placement: iPhone 6.9-inch screenshot
+media: [image]
+aspect_ratios: ["1320:2868"]
+size: [1320, 2868]
+verified: false
+sources:
+  - url: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/
+    checked: "2026-12-19"

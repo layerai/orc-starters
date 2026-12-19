@@ -1,0 +1,13 @@
+# Google Play's phone screenshots, portrait. Only the shape is set; take the
+# size and file limits from Play Console Help, then set verified: true with the
+# date you checked.
+version: orc-targets/v1
+id: gplay.phone_screenshot
+network: google_play
+placement: Phone screenshot
+media: [image]
+aspect_ratios: ["9:16"]
+verified: false
+sources:
+  - url: https://support.google.com/googleplay/android-developer/answer/9866151?hl=en
+    checked: "2026-12-19"

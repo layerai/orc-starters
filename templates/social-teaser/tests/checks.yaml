@@ -1,0 +1,10 @@
+version: orc/v1
+kind: Test
+name: ad_policy
+type: policy
+selector: { channel: paid }
+---
+version: orc/v1
+kind: Test
+name: airship
+assert: the airship stays in frame for the whole clip

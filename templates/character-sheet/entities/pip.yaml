@@ -1,0 +1,10 @@
+version: orc/v1
+kind: Entity
+name: pip
+type: character
+refs:
+  front: refs/pip_front.png
+  back: refs/pip_back.png
+prompt: >-
+  Pip, a small orange fox courier with a blue scarf and a leather satchel,
+  big green eyes, stylized 3D game character
