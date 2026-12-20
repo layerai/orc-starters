@@ -2,16 +2,18 @@
 # three locales, for the App Store's 6.9-inch iPhone size and Google Play
 # phones.
 #
-# Images are routed to the ComfyUI plugin. With ComfyUI on this machine,
+# The art is drawn by the ComfyUI plugin. With ComfyUI on this machine,
 # nothing leaves it: no account and no API key. Start ComfyUI (it listens on
 # http://127.0.0.1:8188), put the model files the plugin's README lists in its
 # models/ folders, then run orc init, which asks you to approve that host.
-# Each screenshot starts from a capture of the app in screens/, so the plugin
-# runs its edit workflow (Qwen-Image-Edit), which also draws the caption. The
-# config below swaps in its 4-step Lightning build: about a minute an image
-# on an Apple M-series Mac, against about 17 at the plugin's default 40 steps.
-# Replace the stand-in captures with your own; check every locale's caption by
-# eye, since a model can misspell text.
+# Each screenshot starts from a capture of the app in screens/: the plugin's
+# edit workflow (Qwen-Image-Edit) draws it in a phone frame, once and with no
+# text. The config below swaps in its 4-step Lightning build: about a minute
+# an image on an Apple M-series Mac, against about 17 at the plugin's default
+# 40 steps. The text plugin then sets the caption onto that art in every
+# locale with real fonts, inside orc: image models misspell captions, and set
+# this way they read exactly as the copy. Replace the stand-in captures with
+# your own.
 #
 # Neither screenshot size is in a release of layerai/orc-targets yet, so both
 # specs are in targets/, unverified until checked against the stores' pages.
@@ -27,11 +29,14 @@ plugins:
       models:
         edit:
           # Qwen-Image-Edit 2511 with the 4-step Lightning weights merged in, so each
-          # image samples in 4 steps at cfg 1 (set on every image asset).
+          # image samples in 4 steps at cfg 1 (set on every art asset).
           diffusion_model: qwen_image_edit_2511_fp8_e4m3fn_scaled_lightning_comfyui_4steps_v1.0.safetensors
+  # Sets text onto images with fonts, inside orc: no server, no hosts.
+  text: { source: layerai/orc-plugin-text, version: "~> 0.1" }
 storage: local
 routes:
   generate:
+    "image.text": text
     "image.*": comfy
   judge: placeholder
 locales: [en, de, ja]

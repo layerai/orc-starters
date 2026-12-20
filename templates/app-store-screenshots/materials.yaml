@@ -8,3 +8,10 @@ version: orc/v1
 kind: Material
 name: screen_explore
 files: screens/explore.png
+---
+# Japanese captions need a font with Japanese in it; the text plugin's own
+# font covers Latin, Greek and Cyrillic.
+version: orc/v1
+kind: Material
+name: font_ja
+files: fonts/NotoSansJP-Bold.otf

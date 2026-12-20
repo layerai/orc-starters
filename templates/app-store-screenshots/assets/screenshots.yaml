@@ -1,16 +1,19 @@
-# One screenshot per locale: the capture in a phone frame, under its caption.
-# 720x1568 is close to the App Store's shape; each target crops and scales it.
+# Each screenshot is made in two steps. The model draws the art once: the
+# capture in a phone frame on a background, with room at the top and no text.
+# Then the text plugin sets the caption onto it in each locale, with real
+# fonts, so it is spelled exactly as in the copy: image models misspell text,
+# most of all in German and Japanese. 720x1568 is close to the App Store's
+# shape; each target crops and scales it.
 version: orc/v1
 kind: Asset
-name: shot_build
+name: art_build
 recipe: image.screenshot
 from: material.screen_build
 uses: [entity.skyforge]
-text: copy.caption_build
-per: locale
 prompt: >-
-  App store screenshot: this game screen inside a modern phone frame, on a
-  bright gradient background, with the caption in large bold letters above it
+  App store screenshot: this game screen inside a modern phone frame in the
+  lower four fifths, on a bright gradient background. The top fifth is plain
+  background, left empty for a caption. No text, letters or logos anywhere
 width: 720
 height: 1568
 steps: 4
@@ -18,16 +21,43 @@ cfg: 1
 ---
 version: orc/v1
 kind: Asset
-name: shot_explore
+name: art_explore
 recipe: image.screenshot
 from: material.screen_explore
 uses: [entity.skyforge]
-text: copy.caption_explore
-per: locale
 prompt: >-
-  App store screenshot: this game screen inside a modern phone frame, on a
-  bright gradient background, with the caption in large bold letters above it
+  App store screenshot: this game screen inside a modern phone frame in the
+  lower four fifths, on a bright gradient background. The top fifth is plain
+  background, left empty for a caption. No text, letters or logos anywhere
 width: 720
 height: 1568
 steps: 4
 cfg: 1
+---
+version: orc/v1
+kind: Asset
+name: shot_build
+recipe: image.text
+from: [asset.art_build, material.font_ja]
+text: copy.caption_build
+per: locale
+position: top
+size: 0.05
+margin: 0.05
+color: "#FDF6E9"
+stroke: "#2B4F7A"
+stroke_width: 0.12
+---
+version: orc/v1
+kind: Asset
+name: shot_explore
+recipe: image.text
+from: [asset.art_explore, material.font_ja]
+text: copy.caption_explore
+per: locale
+position: top
+size: 0.05
+margin: 0.05
+color: "#FDF6E9"
+stroke: "#2B4F7A"
+stroke_width: 0.12

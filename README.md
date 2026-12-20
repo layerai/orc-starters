@@ -39,7 +39,7 @@ there is no account or API key:
 | --- | --- | --- |
 | [`social-teaser`](templates/social-teaser) | The smallest: one key art animated into a 5-second clip, shipped to Reels and TikTok in three locales | Z-Image Turbo, Wan 2.2 TI2V 5B |
 | [`character-sheet`](templates/character-sheet) | A character's references drawn into a portrait, a side view and two poses for review, and a store spotlight | Qwen-Image-Edit Lightning |
-| [`app-store-screenshots`](templates/app-store-screenshots) | Two captioned screenshots from app captures, for iPhone 6.9-inch and Google Play phones in three locales | Qwen-Image-Edit Lightning |
+| [`app-store-screenshots`](templates/app-store-screenshots) | Two captioned screenshots from app captures, for iPhone 6.9-inch and Google Play phones in three locales. The model draws the art once with no text, and the [text plugin](https://github.com/layerai/orc-plugin-text) sets each locale's caption in real fonts, so it is spelled exactly as the copy | Qwen-Image-Edit Lightning |
 | [`liveops-event-pack-local`](templates/liveops-event-pack-local) | `liveops-event-pack` with real generation: key art, a 9:16 hero clip, UA videos and store tiles. It has no voiceover, since the plugin makes no audio | Qwen-Image-Edit Lightning, Wan 2.2 TI2V 5B |
 
 1. Install and start [ComfyUI](https://github.com/comfyanonymous/ComfyUI). It listens on
