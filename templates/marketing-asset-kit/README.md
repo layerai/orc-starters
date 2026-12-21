@@ -24,10 +24,8 @@ account. The outputs are stand-ins and the test verdicts check nothing.
 | B8 Creative trends | `feed.trends`, `asset.trend_remix`; `deliverable.ua_trend` | `orc plan` proposes a re-cut when the trend feed changes |
 | B9 Consistent person | `entity.host` and `test.same_host` | Every UGC asset uses the same entity; the test checks it |
 
-Specs for targets that [orc-targets](https://github.com/layerai/orc-targets) 0.4.0 lacks (store
-icons, screenshots and app previews, adaptive icon layers, Meta feed and stories, YouTube
-in-stream) were added to orc-targets after 0.4.0, checked against each destination's pages.
-Until a release has them, the kit carries copies in `targets/`.
+The store, adaptive icon, Meta feed and stories, and YouTube in-stream specs come from
+[orc-targets](https://github.com/layerai/orc-targets) 0.5.0, each checked against its destination's pages.
 
 ## Gaps this kit found
 
