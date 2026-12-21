@@ -1,0 +1,19 @@
+# iPhone with Face ID (large display): iPhone XR to iPhone 14 Plus, the size
+# once called 6.5 inches. App Store Connect accepts 1284 x 2778 and 1242 x 2688
+# pixels in portrait; the spec records the larger. "Required if app runs on
+# iPhone and screenshots for iPhone with Dynamic Island (large display) aren't
+# provided".
+# The page accepts "up to 10 screenshots per device size in .jpeg, .jpg, or
+# .png formats", says "Images can't include alpha channels or transparencies",
+# and gives no file size limit.
+version: orc-targets/v1
+id: ios.screenshot_face_id_large
+network: apple
+placement: Screenshot, iPhone with Face ID (large display)
+media: [image]
+aspect_ratios: ["1284:2778"]
+size: [1284, 2778]
+verified: true
+sources:
+  - url: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/
+    checked: "2026-12-21"

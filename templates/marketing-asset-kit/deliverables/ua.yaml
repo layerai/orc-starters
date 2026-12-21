@@ -1,0 +1,69 @@
+# B1 and B7. Gameplay UA in 9:16, 4:5 and 16:9, per hook, end card and locale.
+# The persona picks the custom product page the ad links to; the cut is the same.
+version: orc/v1
+kind: Deliverable
+name: ua_gameplay
+labels: { channel: paid, format: gameplay }
+from: [asset.gameplay_cut, asset.ua_captions, asset.end_card]
+text: { primary_text: copy.ua_caption, headline: copy.ad_headline }
+matrix:
+  target: [meta.reels, meta.feed, youtube.in_stream]
+  locale: project.locales
+  persona: project.axes.persona
+  hook: project.axes.hook
+  end_card: project.axes.end_card
+---
+# B2 and B9. UGC testimonial: the host plus a gameplay overlay, subtitled.
+version: orc/v1
+kind: Deliverable
+name: ua_ugc
+labels: { channel: paid, format: ugc }
+from: [asset.ugc_talking_head, asset.ugc_overlay, asset.ugc_subtitles]
+text: { primary_text: copy.ua_caption }
+matrix:
+  target: [tiktok.in_feed, meta.reels]
+  locale: project.locales
+  persona: project.axes.persona
+---
+# B4. Statics in 9:16 and 4:5, per CTA variant; also usable as end cards.
+version: orc/v1
+kind: Deliverable
+name: ua_static
+labels: { channel: paid, format: static }
+from: [asset.static_art, asset.static_headline, asset.cta_button]
+text: { primary_text: copy.ad_body, headline: copy.ad_headline }
+matrix:
+  target: [meta.stories, meta.feed]
+  locale: project.locales
+  cta: project.axes.cta
+---
+# B5. Gameplay mashup.
+version: orc/v1
+kind: Deliverable
+name: ua_mashup
+labels: { channel: paid, format: mashup }
+from: [asset.mashup, asset.ua_captions]
+matrix:
+  target: [tiktok.in_feed, applovin.video]
+  locale: project.locales
+---
+# B6. The winning creative with each new hook in front.
+version: orc/v1
+kind: Deliverable
+name: ua_winner_refresh
+labels: { channel: paid, format: winner_refresh }
+from: [asset.hooked_winner, asset.ua_captions]
+matrix:
+  target: [meta.reels, tiktok.in_feed, applovin.video]
+  locale: project.locales
+  hook: project.axes.hook
+---
+# B8. The trend remix.
+version: orc/v1
+kind: Deliverable
+name: ua_trend
+labels: { channel: paid, format: trend }
+from: [asset.trend_remix, asset.ua_captions]
+matrix:
+  target: [tiktok.in_feed, meta.reels]
+  locale: project.locales

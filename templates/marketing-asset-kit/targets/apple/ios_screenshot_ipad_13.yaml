@@ -1,0 +1,17 @@
+# iPad 13" display: iPad Pro and iPad Air 13-inch. "Required if app runs on
+# iPad". App Store Connect accepts 2064 x 2752 and 2048 x 2732 pixels in
+# portrait; the spec records the larger.
+# The page accepts "up to 10 screenshots per device size in .jpeg, .jpg, or
+# .png formats", says "Images can't include alpha channels or transparencies",
+# and gives no file size limit.
+version: orc-targets/v1
+id: ios.screenshot_ipad_13
+network: apple
+placement: Screenshot, iPad 13-inch display
+media: [image]
+aspect_ratios: ["2064:2752"]
+size: [2064, 2752]
+verified: true
+sources:
+  - url: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/
+    checked: "2026-12-21"

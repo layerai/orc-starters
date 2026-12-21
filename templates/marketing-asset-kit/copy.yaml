@@ -1,0 +1,41 @@
+version: orc/v1
+kind: Copy
+name: store_caption
+text:
+  en: Catch, cook and decorate your bay
+  de: Fangen, kochen, deine Bucht gestalten
+  ja: 釣って、料理して、入り江を飾ろう
+---
+version: orc/v1
+kind: Copy
+name: ua_caption
+text:
+  en: I only meant to play for five minutes
+  de: Ich wollte nur fünf Minuten spielen
+  ja: 5分だけのつもりだった
+---
+# The UGC script. Edit it here and every talking head and subtitle track
+# re-renders; git history is the script's version history.
+version: orc/v1
+kind: Copy
+name: ugc_script
+text:
+  en: I didn't expect a fishing game to be this relaxing. Look at my bay!
+  de: Ich hätte nicht gedacht, dass ein Angelspiel so entspannend ist. Schau dir meine Bucht an!
+  ja: 釣りゲームがこんなに癒やされるとは思わなかった。私の入り江を見て！
+---
+version: orc/v1
+kind: Copy
+name: ad_headline
+text:
+  en: Your cozy bay awaits
+  de: Deine gemütliche Bucht
+  ja: 癒やしの入り江へ
+---
+version: orc/v1
+kind: Copy
+name: ad_body
+text:
+  en: Fish, cook and build a seaside town at your own pace. Free to play.
+  de: Angle, koche und baue in deinem Tempo eine Stadt am Meer. Kostenlos spielbar.
+  ja: 自分のペースで釣って、料理して、海辺の町をつくろう。基本プレイ無料。

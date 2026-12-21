@@ -1,0 +1,39 @@
+version: orc/v1
+kind: Test
+name: brand
+type: brand
+entity: entity.lantern_bay
+---
+version: orc/v1
+kind: Test
+name: ad_policy
+type: policy
+selector: { channel: paid }
+---
+# A1: store icons carry no text.
+version: orc/v1
+kind: Test
+name: icon_has_no_text
+selector: { surface: store }
+assert: if this is an app icon, it contains no letters or words
+---
+# A3: store previews are gameplay with no voiceover.
+version: orc/v1
+kind: Test
+name: preview_no_voiceover
+selector: { surface: store }
+assert: if this is a video, it has no spoken voiceover
+---
+# B9: one person across the whole video.
+version: orc/v1
+kind: Test
+name: same_host
+selector: { format: ugc }
+assert: the person on camera is the same person in every shot and matches the host's reference images
+---
+# B1: the hook lands in the first five seconds.
+version: orc/v1
+kind: Test
+name: hook_in_five_seconds
+selector: { format: gameplay }
+assert: the first five seconds show the hook before any logo or title card

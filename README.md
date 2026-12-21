@@ -13,6 +13,7 @@ generator, which makes stand-in outputs:
 | Template | What it makes |
 | --- | --- |
 | [`liveops-event-pack`](templates/liveops-event-pack) | A two-week in-game event: one mascot and one tagline, cut into 18 UA videos and 6 store tiles across three targets, three locales and two openings |
+| [`marketing-asset-kit`](templates/marketing-asset-kit) | A mobile game's store presence and UA creative: seasonal icons, layered screenshots, app previews and custom product pages, and gameplay, UGC, static, mashup, hook-refresh and trend videos |
 
 Route to a real generator plugin when you are ready to generate. Each release attaches every
 template as `<name>.tar.gz`, its files at the archive's root:

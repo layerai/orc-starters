@@ -1,0 +1,19 @@
+# iPhone with Dynamic Island (medium display): iPhone 14 Pro to iPhone 18 Pro.
+# App Store Connect requires "At least one screenshot for iPhone with Dynamic
+# Island (medium display)". It accepts 1179 x 2556 and 1206 x 2622 pixels in
+# portrait; the spec records the larger. Landscape (2622 x 1206) is accepted
+# too.
+# The page accepts "up to 10 screenshots per device size in .jpeg, .jpg, or
+# .png formats", says "Images can't include alpha channels or transparencies",
+# and gives no file size limit.
+version: orc-targets/v1
+id: ios.screenshot_dynamic_island_medium
+network: apple
+placement: Screenshot, iPhone with Dynamic Island (medium display)
+media: [image]
+aspect_ratios: ["1206:2622"]
+size: [1206, 2622]
+verified: true
+sources:
+  - url: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/
+    checked: "2026-12-21"

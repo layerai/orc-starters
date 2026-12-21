@@ -1,0 +1,21 @@
+# Skippable in-stream video ads, from Google Ads Help: recommended "1920 x
+# 1080px (horizontal)", "16:9 for horizontal", file size "≤256 GB" (decimal),
+# and length "Any length. No minimum or maximum", so duration is left out. The
+# headline and description are listed as "≤15 characters" ("≤10 characters"
+# with a call to action), without saying whether longer text is rejected or
+# cut, so no text field is recorded. The safe zone ships only as an overlay
+# image, so it is left out.
+version: orc-targets/v1
+id: youtube.in_stream
+network: youtube
+placement: Skippable in-stream
+media: [video]
+aspect_ratios: ["16:9"]
+size: [1920, 1080]
+max_bytes: 256000000000
+verified: true
+sources:
+  - url: https://support.google.com/google-ads/answer/13547298
+    checked: "2026-12-21"
+  - url: https://support.google.com/google-ads/answer/6055025
+    checked: "2026-12-21"

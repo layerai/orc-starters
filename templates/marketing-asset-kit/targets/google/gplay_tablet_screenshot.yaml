@@ -1,0 +1,19 @@
+# Tablet and Chromebook screenshots, from Play Console Help's "Add preview
+# assets to showcase your app": at least 4, "between 1,080 and 7,680px", in
+# "16:9 aspect ratio for landscape and a 9:16 aspect ratio for portrait",
+# "JPEG or 24-bit PNG (no alpha)". To be eligible for recommendations,
+# landscape screenshots must be at least 1920x1080px; that is the recorded
+# size. The page's general "Maximum dimension: 3840px" contradicts the 7,680px
+# it gives for large screens, and it gives no file size limit for them, so
+# max_bytes is left out.
+version: orc-targets/v1
+id: gplay.tablet_screenshot
+network: google_play
+placement: Tablet screenshot
+media: [image]
+aspect_ratios: ["16:9"]
+size: [1920, 1080]
+verified: true
+sources:
+  - url: https://support.google.com/googleplay/android-developer/answer/9866151?hl=en
+    checked: "2026-12-21"

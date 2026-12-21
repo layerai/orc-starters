@@ -1,0 +1,21 @@
+# From Meta's Ads Guide for image ads in Instagram Stories (Awareness
+# objective): "Ratio: 9:16", "Resolution: 1440 x 2560 pixels", primary text 125
+# characters as a recommendation, recorded where text gets cut, and no
+# headline. The safe zone is the guide's "roughly 14% of the top, 35% of the
+# bottom, and 6% on each side of your asset free from text, logos, or other key
+# creative elements". Sizes are decimal: the guide says 30MB.
+version: orc-targets/v1
+id: meta.stories
+network: meta
+placement: Stories
+media: [image]
+aspect_ratios: ["9:16"]
+size: [1440, 2560]
+max_bytes: 30000000
+safe_zone: { top: 0.14, bottom: 0.35, left: 0.06, right: 0.06 }
+text:
+  primary_text: { truncates: 125 }
+verified: true
+sources:
+  - url: https://www.facebook.com/business/ads-guide/update/image/instagram-story
+    checked: "2026-12-21"
