@@ -1,0 +1,6 @@
+version: orc/v1
+kind: Entity
+name: lantern_bay
+type: brand
+palette: ["#0E3B43", "#F6E7C8", "#E86A33"]
+refs: [brand/logo.svg]

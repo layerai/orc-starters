@@ -1,0 +1,60 @@
+# A1. The store icons, base and per season; the export name carries the
+# season and version.
+version: orc/v1
+kind: Deliverable
+name: app_icon
+labels: { surface: store }
+from: asset.icon_art
+matrix:
+  target: [ios.icon, gplay.icon]
+  season: project.axes.season
+---
+version: orc/v1
+kind: Deliverable
+name: adaptive_icon_foreground
+labels: { surface: app }
+from: asset.icon_foreground
+target: android.adaptive_icon_foreground
+matrix:
+  season: project.axes.season
+---
+version: orc/v1
+kind: Deliverable
+name: adaptive_icon_background
+labels: { surface: app }
+from: asset.icon_background
+target: android.adaptive_icon_background
+matrix:
+  season: project.axes.season
+---
+# A2 and A4. A screenshot set per persona: each persona is a custom product
+# page (or a Google Play custom store listing), and every UA deliverable
+# carries the same persona axis, so the manifests orc publish writes say which
+# creative points at which page.
+version: orc/v1
+kind: Deliverable
+name: screenshot
+labels: { surface: store }
+from: [asset.screenshot_frame, asset.screenshot_callout, asset.screenshot_text]
+matrix:
+  target:
+    - ios.screenshot_dynamic_island_medium
+    - ios.screenshot_dynamic_island_large
+    - ios.screenshot_face_id_large
+    - ios.screenshot_home_button_large
+    - ios.screenshot_ipad_13
+    - gplay.phone_screenshot
+    - gplay.tablet_screenshot
+  locale: project.locales
+  persona: project.axes.persona
+  feature: project.axes.feature
+---
+# A3. App previews, portrait and landscape.
+version: orc/v1
+kind: Deliverable
+name: app_preview
+labels: { surface: store }
+from: [asset.preview_cut, asset.preview_captions]
+matrix:
+  target: [ios.app_preview, ios.app_preview_landscape]
+  locale: project.locales

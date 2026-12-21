@@ -1,0 +1,71 @@
+# A. Store presence.
+
+# A1. The icon art, once per season: base, and a reskin per event.
+version: orc/v1
+kind: Asset
+name: icon_art
+recipe: image.app_icon
+prompt: Pip's face and lantern, bold silhouette, no text, centred with a margin for rounded corners
+uses: [entity.pip, entity.lantern_bay]
+per: season
+---
+# The art split into Android's adaptive icon layers.
+version: orc/v1
+kind: Asset
+name: icon_foreground
+recipe: image.icon_foreground
+from: asset.icon_art
+per: season
+---
+version: orc/v1
+kind: Asset
+name: icon_background
+recipe: image.icon_background
+from: asset.icon_art
+per: season
+---
+# A2. Store screenshots are layers, each varying along one axis, so a new
+# locale re-renders only the text and a new persona only the callout.
+#
+# Frame: the feature's in-game screen in a device frame on the background.
+version: orc/v1
+kind: Asset
+name: screenshot_frame
+recipe: image.screenshot_frame
+prompt: a calm harbour at dusk behind the framed screen, room at the top for a headline
+from: material.screens
+uses: [entity.lantern_bay]
+per: feature
+---
+# UI callout: Pip pointing at the feature, styled for the persona.
+version: orc/v1
+kind: Asset
+name: screenshot_callout
+recipe: image.callout
+prompt: Pip pointing at the gameplay frame with a speech bubble shape, no text
+uses: [entity.pip]
+per: persona
+---
+# Text overlay: the caption alone on a transparent layer, one per locale.
+version: orc/v1
+kind: Asset
+name: screenshot_text
+recipe: image.text_layer
+text: copy.store_caption
+per: locale
+---
+# A3. App preview: gameplay only, no voiceover, captions as their own layer.
+version: orc/v1
+kind: Asset
+name: preview_cut
+recipe: video.edit
+from: material.gameplay
+prompt: feature showcase, catch then cook then decorate, emotional hook in the first three seconds
+duration: 25s
+---
+version: orc/v1
+kind: Asset
+name: preview_captions
+recipe: video.caption_track
+text: copy.store_caption
+per: locale

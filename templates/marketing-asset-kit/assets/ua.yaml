@@ -1,0 +1,111 @@
+# B. UA creative.
+
+# B1. Gameplay UA: the opening is cut per hook, the end card per end card
+# variant, and the captions per locale (B7), so each varies on its own.
+version: orc/v1
+kind: Asset
+name: gameplay_cut
+recipe: video.edit
+from: material.gameplay
+prompt: core loop demo; open on the hook within five seconds
+duration: 20s
+per: hook
+---
+version: orc/v1
+kind: Asset
+name: end_card
+recipe: video.end_card
+uses: [entity.pip, entity.lantern_bay]
+per: end_card
+duration: 3s
+---
+version: orc/v1
+kind: Asset
+name: ua_captions
+recipe: video.caption_track
+text: copy.ua_caption
+per: locale
+---
+# B2. UGC: the same host (B9) says the script in every locale; the gameplay
+# overlay beside them is picked for the persona.
+version: orc/v1
+kind: Asset
+name: ugc_talking_head
+recipe: video.talking_head
+text: copy.ugc_script
+uses: [entity.host]
+per: locale
+duration: 15s
+---
+version: orc/v1
+kind: Asset
+name: ugc_subtitles
+recipe: video.caption_track
+text: copy.ugc_script
+per: locale
+---
+version: orc/v1
+kind: Asset
+name: ugc_overlay
+recipe: video.edit
+from: material.gameplay
+prompt: picture-in-picture gameplay that matches what the host is saying
+per: persona
+---
+# B4. Statics: the art, a localized headline layer and a CTA button per variant.
+version: orc/v1
+kind: Asset
+name: static_art
+recipe: image.key_art
+prompt: Pip on the pier at golden hour with a full fishing basket, space for a headline
+uses: [entity.pip, entity.lantern_bay]
+---
+version: orc/v1
+kind: Asset
+name: static_headline
+recipe: image.text_layer
+text: copy.ad_headline
+per: locale
+---
+version: orc/v1
+kind: Asset
+name: cta_button
+recipe: image.cta_button
+uses: [entity.lantern_bay]
+per: cta
+---
+# B5. Gameplay mashup: random clips from the captures, stitched.
+version: orc/v1
+kind: Asset
+name: mashup
+recipe: video.mashup
+from: material.gameplay
+clips: 4
+shuffle: true
+duration: 15s
+---
+# B6. New hooks stitched onto the current winning creative.
+version: orc/v1
+kind: Asset
+name: hook_clip
+recipe: video.hook
+prompt: a three second pattern interrupt before the gameplay starts
+uses: [entity.pip]
+per: hook
+duration: 3s
+---
+version: orc/v1
+kind: Asset
+name: hooked_winner
+recipe: video.stitch
+from: [asset.hook_clip, material.winner]
+per: hook
+---
+# B8. Remix of the trending format from the trends feed, starring the host.
+version: orc/v1
+kind: Asset
+name: trend_remix
+recipe: video.trend_remix
+prompt: recreate the trending format with our gameplay
+uses: [entity.host, entity.pip]
+from: [feed.trends, material.gameplay]

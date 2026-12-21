@@ -1,0 +1,9 @@
+# The game's mascot: every icon, screenshot callout and end card uses it.
+version: orc/v1
+kind: Entity
+name: pip
+type: character
+refs:
+  front: refs/pip_front.png
+  side: refs/pip_side.png
+prompt: a small sea otter in a yellow raincoat holding a paper lantern

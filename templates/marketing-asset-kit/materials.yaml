@@ -1,0 +1,16 @@
+version: orc/v1
+kind: Material
+name: gameplay
+files: captures/*.mp4
+---
+# Raw in-game screens, one per feature, framed into store screenshots.
+version: orc/v1
+kind: Material
+name: screens
+files: screens/*.png
+---
+# The current best-performing creative, refreshed with new hooks.
+version: orc/v1
+kind: Material
+name: winner
+files: winners/*.mp4

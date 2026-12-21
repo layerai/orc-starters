@@ -1,0 +1,10 @@
+# The on-camera person in UGC and interview videos. Every shot that uses this
+# entity must keep the same face, hair and outfit, whichever model renders it.
+version: orc/v1
+kind: Entity
+name: host
+type: character
+refs:
+  front: refs/host_front.png
+  profile: refs/host_profile.png
+prompt: a woman in her thirties with short curly hair and a green hoodie, filmed on a phone

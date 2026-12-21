@@ -1,0 +1,10 @@
+# Trending short-video formats. Point source at your trend tracker; orc pins a
+# snapshot in orc.lock and, with on_change: propose, orc plan reports when a
+# newer one is available instead of re-cutting on its own.
+version: orc/v1
+kind: Feed
+name: trends
+source: file://feeds/trends.json
+use: inspiration
+on_change: propose
+auto_publish: false

@@ -1,0 +1,57 @@
+# A marketing asset kit for a mobile game: the store presence (icons,
+# screenshots, app previews, custom product pages) and the UA creative it
+# funnels into (gameplay cuts, UGC, statics, mashups, hook refreshes, trend
+# remixes), for every target, locale and variant.
+#
+# Each axis is one dimension a team tests or localizes along. An asset that
+# varies along an axis says so with per, and a deliverable's matrix picks the
+# matching instance, so a new locale re-renders text layers only and a new hook
+# re-cuts only the opening.
+#
+# Every recipe is routed to the built-in placeholder generator, and every test
+# to the placeholder judge, so this template builds and tests end to end with
+# no account. To generate for real, declare a generator plugin and route to
+# it, for example:
+#
+#   plugins:
+#     layer: { source: layerai/orc-plugin-layer, version: "~> 0.1" }
+#   routes:
+#     generate:
+#       "*": layer
+version: orc/v1
+kind: Project
+name: marketing-asset-kit
+storage: local
+routes:
+  generate:
+    "*": placeholder
+  judge: placeholder
+locales: [en, de, ja]
+axes:
+  # Icon reskins: the evergreen icon and one per event.
+  season: [base, halloween_2026]
+  # Store screenshot frames, one feature each.
+  feature: [catch, cook, decorate]
+  # Who a custom product page and the UA that points at it speak to.
+  persona: [casual, midcore]
+  # The first five seconds of a UA video.
+  hook: [fail_to_win, power_spike, curiosity]
+  # What a video ends on, and what a static asks for.
+  end_card: [install_now, play_free]
+  cta: [play_now, download]
+# Published names carry the season, persona and variant, so an export reads
+# like marketing_asset_kit_app_icon_halloween_2026_ios_icon_v3.
+naming:
+  fields:
+    - project
+    - deliverable
+    - axes.season
+    - axes.persona
+    - axes.feature
+    - axes.hook
+    - axes.end_card
+    - axes.cta
+    - target
+    - locale
+    - version
+targets: { version: 0.5.0 }
