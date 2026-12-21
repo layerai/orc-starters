@@ -1,5 +1,5 @@
 # App store screenshots made on your own machine: two captioned screenshots in
-# three locales, for the App Store's 6.9-inch iPhone size and Google Play
+# three locales, for the App Store's largest iPhone size (6.9-inch) and Google Play
 # phones.
 #
 # The art is drawn by the ComfyUI plugin. With ComfyUI on this machine,
@@ -15,8 +15,8 @@
 # this way they read exactly as the copy. Replace the stand-in captures with
 # your own.
 #
-# Neither screenshot size is in a release of layerai/orc-targets yet, so both
-# specs are in targets/, unverified until checked against the stores' pages.
+# Both screenshot specs come from layerai/orc-targets 0.5.0, checked against
+# the stores' pages.
 # Tests go to the placeholder judge, which passes them without checking.
 version: orc/v1
 kind: Project
@@ -40,4 +40,4 @@ routes:
     "image.*": comfy
   judge: placeholder
 locales: [en, de, ja]
-targets: { version: 0.4.0 }
+targets: { version: 0.5.0 }
