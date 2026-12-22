@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.0](https://github.com/layerai/orc-starters/compare/v0.2.0...v0.3.0) (2026-12-22)
+
+
+### Features
+
+* add the marketing-asset-kit template ([#17](https://github.com/layerai/orc-starters/issues/17)) ([00a4262](https://github.com/layerai/orc-starters/commit/00a4262e647af6e799299370cc78d99e402e72c1))
+* set app store captions with the text plugin ([#16](https://github.com/layerai/orc-starters/issues/16)) ([698d760](https://github.com/layerai/orc-starters/commit/698d760ee3a8aeaf5d11ffb6500f0931ccd5bcb8))
+
+
+### Bug Fixes
+
+* use the verified store screenshot specs in app-store-screenshots ([#18](https://github.com/layerai/orc-starters/issues/18)) ([d7ccb7f](https://github.com/layerai/orc-starters/commit/d7ccb7f8f7dabfd920e7494a9048f604c05856b3))
+
+
+### Performance Improvements
+
+* draw the edit templates with Qwen-Image-Edit Lightning ([#14](https://github.com/layerai/orc-starters/issues/14)) ([1321290](https://github.com/layerai/orc-starters/commit/1321290977f47f4ea757a334e87158a05d011328))
+
 ## [0.2.0](https://github.com/layerai/orc-starters/compare/v0.1.1...v0.2.0) (2026-12-19)
 
 
